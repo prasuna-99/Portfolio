@@ -88,7 +88,7 @@ export default function About() {
         </p>
         <div className="mt-8 flex gap-3">
           <a href="/cv.pdf" download className={button}>
-            Download PDF
+            Download CV
           </a>
           <button onClick={() => resume.current?.close()} className={button}>
             Close

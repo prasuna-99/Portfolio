@@ -37,6 +37,28 @@ const icons: Record<string, [IconType, string]> = {
 // Add things you're learning that aren't in a project yet
 const learning: string[] = [];
 
+// Write what you understand. Names must match your concepts exactly.
+const notes: Record<string, string> = {
+  "REST API development":
+    "I understand that a REST API lets the frontend and backend communicate using requests like GET, POST, PUT and DELETE.",
+  "Database management":
+    "It means organising data in tables so it can be saved, searched, updated and deleted properly.",
+  "Password hashing (bcrypt)":
+    "Passwords are turned into a one-way hash before saving, so the real password is never stored.",
+  "JWT authentication":
+    "After login, the server gives the user a signed token that is sent with later requests to prove who they are.",
+  "Association Rule Mining":
+    "It finds patterns in data, such as products that are often bought together.",
+  "Apriori algorithm":
+    "It finds frequent item combinations step by step, dropping those that don’t appear often enough.",
+  "Frequent itemsets":
+    "These are groups of items that appear together at least a chosen number of times.",
+  "Recommendation systems":
+    "They suggest items a user may like, based on patterns in past data.",
+    "HTML5":
+    "this thst",
+};
+
 const tech = [...new Set(projects.flatMap((p) => p.tech))];
 const concepts = [
   ...new Set([...projects.flatMap((p) => p.concepts), ...learning]),
@@ -136,6 +158,15 @@ export default function TechStack() {
             </button>
           </div>
           <h3 className="mb-4 text-2xl font-bold">{concept}</h3>
+          <h4 className="text-sm font-semibold text-amber-400">
+            What I understand
+          </h4>
+          <p className="mb-5 mt-1 leading-relaxed text-white/70">
+            {notes[concept] ?? "I’m still learning this one."}
+          </p>
+          <h4 className="mb-2 text-sm font-semibold text-amber-400">
+            Related projects
+          </h4>
           {related(concept).length === 0 && (
             <p className="text-white/60">Still practicing. No project yet.</p>
           )}

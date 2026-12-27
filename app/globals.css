@@ -94,3 +94,16 @@ body.loaded .enter {
     transform: translateY(32px);
   }
 }
+
+.ring:hover {
+  animation-play-state: paused;
+}
+.cert-in {
+  animation: cert-in 0.7s ease-out backwards;
+}
+@keyframes cert-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+  }
+}

@@ -7,10 +7,12 @@ import TechStack from "@/components/TechStack";
 import About from "@/components/About";
 import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
+import CursorTrail from "@/components/CursorTrail";
 
 export default function Home() {
   return (
     <main>
+      <CursorTrail />
       <Loader />
       <Navbar />
       <Hero />
@@ -19,7 +21,6 @@ export default function Home() {
       <About />
       <Certificates />
       <Contact />
-     
     </main>
   );
 }
