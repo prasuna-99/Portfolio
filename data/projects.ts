@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Parallax Scrolling",
       "Animations",
     ],
-    live: "project-deployment-563514.netlify.app",
+    live: "https://project-deployment-563514.netlify.app/",
     code: "https://github.com/prasuna-99/MLBB_project",
   },
 
@@ -98,7 +98,6 @@ export const projects: Project[] = [
       "Frequent itemsets",
       "Recommendation systems",
     ],
-
     code: "https://github.com/prasuna-99/ProductGenius",
   },
 
@@ -159,7 +158,7 @@ export const projects: Project[] = [
       "Interactive UI",
     ],
 
-    tech: ["React", "JavaScript", "Tailwind CSS", "React Router"],
+    tech: ["React", "JavaScript", "Tailwind CSS", "React Router","React Three Fiber"],
 
     concepts: [
       "Component reuse",
@@ -173,5 +172,6 @@ export const projects: Project[] = [
     ],
     code: "https://github.com/prasuna-99/child_enrollment",
   },
+
   // Copy the block above to add another project
 ];

@@ -112,7 +112,7 @@ export default function TechStack() {
       <section id="concepts" className="mx-auto max-w-6xl px-6 py-24">
         <h2 className="text-4xl font-bold">Concepts</h2>
         <p className="mb-8 mt-2 text-white/60">
-          What I’m exploring and practicing.
+          What I have explored and practiced.
         </p>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {" "}

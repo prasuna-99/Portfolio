@@ -1,261 +1,227 @@
 "use client";
-import { useEffect, useRef, type PointerEvent } from "react";
-import {
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiHtml5,
-  SiPython,
-  SiNodedotjs,
-  SiTailwindcss,
-} from "react-icons/si";
-import { FaCode } from "react-icons/fa6";
+import { createElement, useEffect, useMemo, useRef, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
+import { SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss, SiHtml5, SiNodedotjs, SiPostgresql, SiFigma, SiGit } from "react-icons/si";
+import * as THREE from "three";
 
-const L = 140; // strap length
+const W = 660, H = 930;
+const icons = [
+  [SiReact, "#61dafb"], [SiNextdotjs, "#ffffff"], [SiJavascript, "#f7df1e"], [SiTypescript, "#3178c6"], [SiTailwindcss, "#38bdf8"],
+  [SiHtml5, "#e34f26"], [SiNodedotjs, "#5fa04e"], [SiPostgresql, "#6b9bd2"], [SiFigma, "#f24e1e"], [SiGit, "#f05032"],
+] as const;
 
-export default function Lanyard() {
-  const box = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
-  const strap = useRef<SVGLineElement>(null);
-  const s = useRef({
-    x: 0,
-    y: 0,
-    vx: 0,
-    vy: 0,
-    r: 0,
-    vr: 0,
-    face: 0,
-    drag: false,
-    px: 0,
-    py: 0,
-    moved: 0,
+const load = (src: string) =>
+  new Promise<HTMLImageElement>((ok, fail) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = fail;
+    i.src = src;
   });
 
+function background(g: CanvasRenderingContext2D) {
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0b0b12");
+  bg.addColorStop(1, "#15183a");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+}
+
+async function drawFront(g: CanvasRenderingContext2D) {
+  background(g);
+  const img = await load("/pp1.png").catch(() => load("/image/me.jpg"));
+  const s = Math.max(W / img.width, 500 / img.height);
+  g.drawImage(img, (W - img.width * s) / 2, H - img.height * s, img.width * s, img.height * s);
+  g.globalCompositeOperation = "saturation"; // black and white
+  g.fillStyle = "#808080";
+  g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "source-over";
+
+  const fade = g.createLinearGradient(0, 520, 0, H);
+  fade.addColorStop(0, "transparent");
+  fade.addColorStop(0.65, "rgba(0,0,0,0.92)");
+  g.fillStyle = fade;
+  g.fillRect(0, 520, W, H - 520);
+
+  g.fillStyle = "#facc15";
+  g.beginPath(); g.arc(70, 80, 16, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#fff";
+  g.font = "bold 34px sans-serif";
+  g.fillText("PRASUNA • PORTFOLIO", 100, 92);
+
+  g.font = '700 96px "Arial Narrow", Impact, sans-serif';
+  g.fillText("PRASUNA", 50, 690, 560);
+  g.fillStyle = "#facc15";
+  g.fillText("SHAHI DULAL", 50, 780, 560);
+  g.fillStyle = "#ddd";
+  g.font = "bold 28px sans-serif";
+  g.fillText("FRONTEND DEVELOPER", 52, 835);
+  g.fillText("UI/UX ENTHUSIAST", 52, 870);
+  g.fillStyle = "#facc15";
+  g.fillText("////", 560, 900);
+}
+
+async function drawBack(g: CanvasRenderingContext2D) {
+  background(g);
+  const spots = [[90, 100, -0.3], [400, 70, 0.25], [240, 230, 0.15], [480, 290, -0.2], [70, 390, 0.3],
+    [300, 450, -0.15], [460, 540, 0.3], [130, 630, -0.25], [330, 740, 0.2], [80, 790, 0.1]];
+  await Promise.all(icons.map(async ([Icon, color], i) => {
+    const svg = renderToStaticMarkup(createElement(Icon, { size: 128, color }));
+    const img = await load(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+    const [x, y, angle] = spots[i];
+    g.save();
+    g.translate(x + 55, y + 55);
+    g.rotate(angle);
+    g.drawImage(img, -55, -55, 110, 110);
+    g.restore();
+  }));
+}
+
+function useFace(draw: (g: CanvasRenderingContext2D) => Promise<void>) {
+  const [tex, setTex] = useState<THREE.CanvasTexture | null>(null);
   useEffect(() => {
-    let frame = 0;
-    const tick = () => {
-      const p = s.current;
-      if (!p.drag) {
-        p.vx = (p.vx - p.x * 0.012) * 0.975;
-        p.vy = (p.vy - p.y * 0.05) * 0.92;
-        p.x += p.vx;
-        p.y += p.vy;
-      }
-      p.vr = (p.vr + (p.face - p.r) * 0.01 + p.vx * 0.04) * 0.93;
-      p.r += p.vr;
-      const angle = -Math.atan2(p.x, L + p.y);
-      card.current!.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${angle}rad)`;
-      inner.current!.style.transform = `rotateY(${p.r}deg)`;
-      strap.current!.setAttribute("x2", String(150 + p.x));
-      strap.current!.setAttribute("y2", String(L + p.y));
-      frame = requestAnimationFrame(tick);
-    };
-    tick();
-
-   const seen = new IntersectionObserver(
-  ([e]) => {
-    if (e.isIntersecting) {
-      s.current.vx = 2.4;
-      s.current.vy = 0;
-    }
-  },
-  { threshold: 0.4 }
-);
-    seen.observe(box.current!);
-    return () => {
-      cancelAnimationFrame(frame);
-      seen.disconnect();
-    };
-  }, []);
-
-  function down(e: PointerEvent<HTMLDivElement>) {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    Object.assign(s.current, {
-      drag: true,
-      px: e.clientX,
-      py: e.clientY,
-      moved: 0,
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    draw(c.getContext("2d")!).then(() => {
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 16;
+      setTex(t);
     });
+  }, [draw]);
+  return tex;
+}
+
+function weave() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  for (let x = 0; x < 64; x += 8)
+    for (let y = 0; y < 64; y += 8) {
+      g.fillStyle = (x + y) % 16 ? "#999" : "#eee";
+      g.fillRect(x + 1, y + 1, 6, 6);
+    }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(24, 3);
+  return t;
+}
+
+function Rig() {
+  const front = useFace(drawFront);
+  const back = useFace(drawBack);
+  const fabric = useMemo(weave, []);
+  const get = useThree((st) => st.get);
+  const card = useRef<THREE.Group>(null);
+  const spin = useRef<THREE.Group>(null);
+  const straps = useRef<(THREE.Mesh | null)[]>([]);
+  const tap = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const s = useRef({ x: 0.8, y: 1.6, vx: 0, vy: 0, flip: 0, press: false, drag: false, sx: 0, sy: 0 });
+
+  const world = () => {
+    const { pointer, viewport } = get();
+    return [(pointer.x * viewport.width) / 2, (pointer.y * viewport.height) / 2];
+  };
+
+  function down() {
+    const [x, y] = world();
+    Object.assign(s.current, { press: true, drag: false, sx: x, sy: y });
   }
-  function move(e: PointerEvent) {
-    const p = s.current;
-    if (!p.drag) return;
-    const dx = e.clientX - p.px;
-    const dy = e.clientY - p.py;
-    p.x += dx;
-    p.y += dy;
-    p.vx = dx;
-    p.vy = dy;
-    p.px = e.clientX;
-    p.py = e.clientY;
-    p.moved += Math.abs(dx) + Math.abs(dy);
-  }
+
   function up() {
     const p = s.current;
-    if (p.drag && p.moved < 6) p.face += 180; // click to flip
-    p.drag = false;
+    if (p.press && !p.drag) {
+      if (tap.current) {          // second tap: stretch
+        clearTimeout(tap.current);
+        tap.current = null;
+        p.vy = -0.8;
+      } else {                    // first tap: flip
+        tap.current = setTimeout(() => { p.flip += Math.PI; tap.current = null; }, 250);
+      }
+    }
+    p.press = p.drag = false;
   }
 
-  const side =
-    "absolute inset-0 rounded-2xl border border-white/20 p-3 [backface-visibility:hidden]";
+  useFrame(() => {
+    const p = s.current;
+    const [mx, my] = world();
+    if (p.press && !p.drag && Math.hypot(mx - p.sx, my - p.sy) > 0.15) p.drag = true;
+    if (p.drag) {
+      p.vx = mx - p.sx; p.vy = my - p.sy;
+      p.sx = mx; p.sy = my;
+    } else {
+      p.vx = (p.vx - p.x * 0.012) * 0.96;
+      p.vy = (p.vy - (p.y - 1.6) * 0.05) * 0.9;
+    }
+    p.x += p.vx; p.y += p.vy;
+    card.current!.position.set(p.x, p.y, 0);
+    card.current!.rotation.z = Math.atan2(p.x, 4.2 - p.y);
+    spin.current!.rotation.y += (p.flip - spin.current!.rotation.y) * 0.1;
+
+    straps.current.forEach((m, i) => {
+      if (!m) return;
+      const side = i ? 1 : -1;
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.7, 4.2, 0),
+        new THREE.Vector3(p.x * 0.5 + side * 0.25, (4.2 + p.y) / 2, side * 0.15),
+        new THREE.Vector3(p.x, p.y, 0),
+      ]);
+      m.geometry.dispose();
+      m.geometry = new THREE.TubeGeometry(curve, 40, 0.1, 10);
+    });
+  });
+
+  const metal = <meshStandardMaterial color="#d8c08a" metalness={0.8} roughness={0.3} />;
 
   return (
-    <div ref={box} className="relative mx-auto h-[500px] w-[300px] select-none">
-      <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-        <defs>
-          <linearGradient id="premium-strap" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#4a321c" />
-            <stop offset="20%" stopColor="#c49a55" />
-            <stop offset="45%" stopColor="#382819" />
-            <stop offset="75%" stopColor="#b58a48" />
-            <stop offset="100%" stopColor="#3d2b1b" />
-          </linearGradient>
-
-          <filter id="strap-shadow">
-            <feGaussianBlur stdDeviation="2" />
-          </filter>
-        </defs>
-
-        {/* Soft shadow */}
-        <line
-          x1="150"
-          y1="0"
-          x2="150"
-          y2={L}
-          stroke="#000"
-          strokeWidth="23"
-          opacity="0.25"
-          filter="url(#strap-shadow)"
-        />
-
-        {/* Premium fabric strap */}
-        <line
-          ref={strap}
-          x1="150"
-          y1="0"
-          x2="150"
-          y2={L}
-          stroke="url(#premium-strap)"
-          strokeWidth="18"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div
-        ref={card}
-        style={{ top: L }}
-        className="absolute left-[40px] z-10 h-[310px] w-[220px] origin-top [perspective:900px]"
-      >
-        {/* Premium metallic ID clip */}
-        <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
-          <div className="mx-auto h-5 w-5 rounded-full border-[3px] border-neutral-400 bg-neutral-800 shadow-md" />
-
-          <div className="mx-auto h-7 w-10 rounded-b-xl border-2 border-neutral-400 bg-gradient-to-b from-neutral-300 via-neutral-500 to-neutral-700 shadow-lg" />
-
-          <div className="mx-auto -mt-1 h-3 w-5 rounded-b-md border border-neutral-400 bg-neutral-600" />
-        </div>{" "}
-        <div
-          ref={inner}
-          onPointerDown={down}
-          onPointerMove={move}
+    <>
+      {[0, 1].map((i) => (
+        <mesh key={i} ref={(m) => { straps.current[i] = m; }}>
+          <meshStandardMaterial color="#3a3a42" map={fabric} bumpMap={fabric} bumpScale={3} roughness={0.85} />
+        </mesh>
+      ))}
+      <group ref={card}>
+        <mesh><torusGeometry args={[0.17, 0.045, 16, 32]} />{metal}</mesh>
+        <mesh position={[0, -0.27, 0]}><cylinderGeometry args={[0.09, 0.13, 0.25, 24]} />{metal}</mesh>
+        <group
+          ref={spin}
+          scale={1.3} // card size
+          position={[0, -2.38, 0]}
+          onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); down(); }}
           onPointerUp={up}
-          onPointerCancel={up}
-          className="relative h-full cursor-grab touch-none [transform-style:preserve-3d] active:cursor-grabbing"
+          onPointerCancel={() => { s.current.press = s.current.drag = false; }}
         >
-          {/* FRONT SIDE */}
-          <div className={`${side} overflow-hidden bg-neutral-950 shadow-2xl`}>
-            {/* Decorative top line */}
-            <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-amber-700 via-amber-300 to-amber-700" />
+          <RoundedBox args={[2.2, 3.1, 0.1]} radius={0.05} smoothness={6}>
+            <meshStandardMaterial color="#1a1a22" metalness={0.5} roughness={0.4} />
+          </RoundedBox>
+          {front && (
+            <mesh position={[0, 0, 0.056]}>
+              <planeGeometry args={[2.1, 2.96]} />
+              <meshBasicMaterial map={front} toneMapped={false} />
+            </mesh>
+          )}
+          {back && (
+            <mesh position={[0, 0, -0.056]} rotation={[0, Math.PI, 0]}>
+              <planeGeometry args={[2.1, 2.96]} />
+              <meshBasicMaterial map={back} toneMapped={false} />
+            </mesh>
+          )}
+        </group>
+      </group>
+    </>
+  );
+}
 
-            {/* Portrait */}
-            <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
-              <img
-                src="/pp1.jpeg"
-                alt="Prasuna Shahi Dulal"
-                draggable={false}
-                className="h-48 w-full object-cover object-center"
-              />
-            </div>
-
-            {/* Name and identity */}
-            <div className="mt-4">
-              <p className="text-center text-lg font-bold tracking-wide text-white">
-                Prasuna Shahi Dulal
-              </p>
-
-              <p className="mt-1 text-center text-[9px] font-medium tracking-[3px] text-amber-400">
-                BUILD • LEARN • CREATE
-              </p>
-            </div>
-
-            {/* ID number */}
-            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-              <span className="text-[8px] tracking-widest text-neutral-500">
-                DEVELOPER ID
-              </span>
-              <span className="font-mono text-[9px] text-neutral-400">
-                PS-2026-001
-              </span>
-            </div>
-
-          
-          </div>
-
-          {/* BACK SIDE */}
-          <div
-            className={`${side} overflow-hidden bg-neutral-950 [transform:rotateY(180deg)]`}
-          >
-            <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-amber-700 via-amber-300 to-amber-700" />
-
-            <p className="mt-5 text-center text-xs font-semibold tracking-[4px] text-amber-400">
-              MY TOOLKIT
-            </p>
-
-            <p className="mt-2 text-center text-[9px] text-neutral-500">
-              Learning • Building • Exploring
-            </p>
-
-            {/* Scattered technology stickers */}
-            <div className="relative mt-5 h-52">
-              <div className="absolute left-3 top-2 rotate-[-12deg] rounded-xl border border-yellow-400/30 bg-yellow-400/10 p-3 text-yellow-400 shadow-lg">
-                <SiJavascript size={27} />
-              </div>
-
-              <div className="absolute right-5 top-5 rotate-[12deg] rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-3 text-cyan-400 shadow-lg">
-                <SiTypescript size={27} />
-              </div>
-
-              <div className="absolute left-16 top-16 rotate-[8deg] rounded-xl border border-sky-400/30 bg-sky-400/10 p-3 text-sky-400 shadow-lg">
-                <SiReact size={30} />
-              </div>
-
-              <div className="absolute right-5 top-24 rotate-[-10deg] rounded-xl border border-orange-400/30 bg-orange-400/10 p-3 text-orange-400 shadow-lg">
-                <SiHtml5 size={27} />
-              </div>
-
-              <div className="absolute left-5 bottom-2 rotate-[10deg] rounded-xl border border-blue-400/30 bg-blue-400/10 p-3 text-blue-400 shadow-lg">
-                <FaCode size={27} />
-              </div>
-
-              <div className="absolute right-16 bottom-1 rotate-[-8deg] rounded-xl border border-yellow-300/30 bg-yellow-300/10 p-3 text-yellow-300 shadow-lg">
-                <SiPython size={27} />
-              </div>
-
-              <div className="absolute left-24 bottom-12 rotate-[-5deg] rounded-xl border border-green-400/30 bg-green-400/10 p-3 text-green-400 shadow-lg">
-                <SiNodedotjs size={27} />
-              </div>
-
-              <div className="absolute right-1 top-1/2 rotate-[8deg] rounded-xl border border-cyan-300/30 bg-cyan-300/10 p-2 text-cyan-300 shadow-lg">
-                <SiTailwindcss size={24} />
-              </div>
-            </div>
-
-            <p className="absolute bottom-5 left-0 w-full text-center font-mono text-[9px] tracking-widest text-neutral-500">
-              ALWAYS UNDER CONSTRUCTION_
-            </p>
-          </div>
-        </div>
-      </div>
+export default function Lanyard() {
+  return (
+    <div className="h-[640px] w-full overflow-hidden rounded-3xl">
+      <Canvas flat camera={{ position: [0, 0, 14], fov: 30 }} dpr={[1, 2]} style={{ touchAction: "pan-y" }}>
+         <color attach="background" args={["#08090d"]} />
+        <ambientLight intensity={1.2} />
+        <directionalLight position={[3, 4, 5]} intensity={2} />
+        <Rig />
+      </Canvas>
     </div>
   );
 }

@@ -65,7 +65,9 @@ export default function Projects() {
                     {p.category} · {p.date}
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-white/60 line-clamp-3 ">{p.description}</p>
+                  <p className="mt-2 text-white/60 line-clamp-3 ">
+                    {p.description}
+                  </p>
                   <p className="mt-3 text-xs text-amber-400">
                     {p.tech.join(" · ")}
                   </p>

@@ -24,7 +24,7 @@ export default function TiltCard() {
             ? `${-t.y}px ${t.x + 20}px 70px rgba(217,160,40,.55)`
             : "0 20px 50px rgba(217,160,40,.25)",
         }}
-        className="w-56 rounded-2xl border border-amber-300/20 bg-black/60 p-3 transition-all duration-200"
+        className="w-65 rounded-2xl border border-amber-300/20 bg-black/60 p-3 transition-all duration-200"
       >
         <img
           src="/pp1.jpeg"
@@ -33,9 +33,6 @@ export default function TiltCard() {
         />
         <figcaption className="mt-3 flex items-center justify-between text-xs">
           Prasuna
-          <span className="rounded-md bg-amber-500 px-3 py-1 font-semibold text-black">
-            Contact
-          </span>
         </figcaption>
       </figure>
     </div>
