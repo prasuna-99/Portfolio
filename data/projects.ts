@@ -177,6 +177,7 @@ export const projects: Project[] = [
       
 
     ],
+    live: "https://my-portfolio-rho-ruddy-13.vercel.app/",
     code: "https://github.com/prasuna-99/Portfolio",
   },
 
