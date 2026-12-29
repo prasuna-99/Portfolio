@@ -89,11 +89,9 @@ export default function Contact() {
         <h2 className="mt-16 text-4xl font-light md:text-5xl">
           Let’s build your next
           <br />
-          <em className="font-serif">digital product</em> together.
+         digital product together.
         </h2>
-        <p className="mt-4 text-sm text-white/50">
-          Move over the card, then click it to send a message.
-        </p>
+       
 
         <Ticket key={round} onTear={() => dialog.current?.showModal()} />
 

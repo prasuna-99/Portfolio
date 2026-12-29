@@ -26,6 +26,19 @@ export default function Ticket({ onTear }: { onTear: () => void }) {
 
   return (
     <div className="float mx-auto mt-10 flex h-44 w-full max-w-sm text-left">
+      {torn &&
+        Array.from({ length: 24 }, (_, i) => (
+          <span
+            key={i}
+            className="spark"
+            style={
+              {
+                "--x": `${Math.cos((i * Math.PI) / 12) * (60 + (i % 3) * 35)}px`,
+                "--y": `${Math.sin((i * Math.PI) / 12) * (60 + (i % 3) * 35)}px`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
       <div className="relative flex-1 rounded-l-2xl border border-white/20 bg-gradient-to-br from-slate-800 to-slate-950 p-5 shadow-2xl shadow-sky-900/50">
         <span className="text-4xl">◎ ◆</span>
         <p className="mt-8 font-serif text-2xl italic">Let’s collaborate</p>
@@ -33,14 +46,19 @@ export default function Ticket({ onTear }: { onTear: () => void }) {
         <span className={`${notch} -bottom-2.5 -right-2.5`} />
       </div>
       <button
-        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); start.current = e.clientX; }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          start.current = e.clientX;
+        }}
         onPointerMove={move}
         onPointerUp={release}
         onPointerCancel={release}
         onClick={(e) => e.detail === 0 && tear()}
         aria-label="Tear the ticket to send a message"
         style={{
-          transform: torn ? "translate(140px, 80px) rotate(35deg)" : `translateX(${x}px) rotate(${x / 8}deg)`,
+          transform: torn
+            ? "translate(140px, 80px) rotate(35deg)"
+            : `translateX(${x}px) rotate(${x / 8}deg)`,
           opacity: torn ? 0 : 1,
         }}
         className="w-28 origin-bottom-left cursor-grab touch-none rounded-r-2xl border border-l-2 border-dashed border-white/40 bg-gradient-to-r from-blue-950 via-blue-800 to-blue-500 p-3 transition-[transform,opacity] duration-300 active:cursor-grabbing"

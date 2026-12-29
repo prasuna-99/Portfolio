@@ -12,6 +12,7 @@ const highlights = [
     value: String(projects.length),
     title: "Projects",
     text: "Things I have built",
+    href: "#projects",
   },
   {
     value: String(certificates.length),
@@ -23,6 +24,7 @@ const highlights = [
     value: String(projects.filter((p) => p.live).length),
     title: "Live deployments",
     text: "Online now",
+    href: "#projects"
   },
 ];
 const intro =
@@ -55,14 +57,10 @@ export default function About() {
 
       <div className="mt-16 grid items-start gap-10 md:grid-cols-2">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.3em] text-white/40">
-            About me
-          </p>
           <h2 className="mt-3 text-4xl font-light md:text-5xl">
             Crafting systems
             <br />
-            with <em className="font-serif">clarity</em> &amp;{" "}
-            <em className="font-serif">motion</em>
+            with clarity &amp; motion
           </h2>
           <p className="my-6 leading-relaxed text-white/60">{intro}</p>
           <button
@@ -87,7 +85,7 @@ export default function About() {
           Bachelor of Information Technology (BIT) student.
         </p>
         <div className="mt-8 flex gap-3">
-          <a href="/cv.pdf" download className={button}>
+          <a href="/Prasuna CV.pdf" download className={button}>
             Download CV
           </a>
           <button onClick={() => resume.current?.close()} className={button}>

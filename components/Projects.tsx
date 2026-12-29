@@ -23,7 +23,7 @@ export default function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-18 py-24 ">
       <h2 className="text-4xl font-bold md:text-5xl">
-        Featured <em className="font-serif">projects</em>
+        Featured Projects
       </h2>
       <div className="my-6 flex flex-wrap gap-6">
         {categories.map((c) => (

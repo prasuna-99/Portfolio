@@ -12,9 +12,9 @@ import {
 // Change these to your own details
 const me = {
   name: ["Prasuna", "Shahi Dulal"],
-  subtitle: "Full stack web developer | Frontend enthusiast ",
-  roles: ["Learning Full Stack Web Development", "Frontend enthusiast"],
-  bio: "I build websites that are useful, easy to use and well organised, from the first requirement to the finished interface.",
+  subtitle: "Frontend developer | UI/UX enthusiast",
+  roles: ["Frontend Developer", "UI/UX Enthusiast", "Learning Full Stack & AI"],
+  bio: "I enjoy building clear, responsive interfaces. I’m looking for a frontend or UI/UX internship, and I’m working towards full stack development and AI.",
   handle: "Prasuna",
   email: "sakurashahidulal@gmail.com",
 };

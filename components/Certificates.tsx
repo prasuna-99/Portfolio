@@ -163,8 +163,8 @@ export default function Certificates() {
 
   return (
     <section id="certificates" className="min-h-screen py-24 text-center">
-      <h2 className="text-4xl font-light md:text-5xl">
-        My <em className="font-serif">certificates</em>
+      <h2 className="text-4xl font-bold md:text-5xl">
+        My certificates
       </h2>
 
       <div

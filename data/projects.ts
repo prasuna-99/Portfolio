@@ -137,40 +137,47 @@ export const projects: Project[] = [
     live: "https://child-enrollment-rlcid43hg-charlie-1680.vercel.app/",
     code: "https://github.com/prasuna-99/child_enrollment",
   },
-
   {
-    title: "Portfolio",
+    title: "Interactive Developer Portfolio",
     category: "Frontend",
     date: "2026-12",
     description:
-      "Built a responsive school enrollment website using React and Tailwind CSS to put my frontend development knowledge into practice. Through this project, I strengthened my understanding of component-based development, reusable components, state management, routing, and form handling.",
+      "A responsive portfolio that presents my projects, skills and certificates with interactive animations and a 3D ID card. Content is kept in data files so it is easy to update and reuse.",
     images: [
       "/projects/portfolio1.png",
       "/projects/portfolio3.png",
       "/projects/portfolio4.png",
     ],
     features: [
-      "Responsive layout",
-      "Mobile-friendly navigation",
-      "Multi-page navigation",
-      "Contact form",
-      "Form validation",
-      "Interactive UI",
+      "Loading screen and staggered hero animation",
+      "Project filtering, sorting and image sliders",
+      "Scroll-driven horizontal project showcase",
+      "3D certificate gallery with detail popups",
+      "Draggable 3D ID card",
+      "Contact form with a tear-off ticket effect",
+      "Responsive layout for mobile and desktop",
+      
     ],
-
-    tech: ["React", "JavaScript", "Tailwind CSS", "React Router","React Three Fiber"],
-
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "React Three Fiber",
+      "Formspree",
+    ],
     concepts: [
-      "Component reuse",
-      "Props",
-      "State management (useState)",
-      "React Hooks",
-      "Custom Hooks",
-      "Event handling",
-      "Form handling",
+      "Component-based design",
+      "React hooks and state management",
       "Responsive design",
+      "CSS and scroll animations",
+      "Canvas and 3D rendering",
+      "Form handling",
+      
+
     ],
-    code: "https://github.com/prasuna-99/child_enrollment",
+    code: "https://github.com/prasuna-99/Portfolio",
   },
 
   // Copy the block above to add another project

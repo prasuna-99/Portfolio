@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import { FaCode, FaCss3Alt } from "react-icons/fa6";
+import { SiThreedotjs, SiFormspree } from "react-icons/si";
+
 import {
   SiReact,
   SiNextdotjs,
@@ -32,6 +34,9 @@ const icons: Record<string, [IconType, string]> = {
   "Tailwind CSS": [SiTailwindcss, "#38bdf8"],
   HTML: [SiHtml5, "#e34f26"],
   CSS: [FaCss3Alt, "#2965f1"],
+  "Three.js": [SiThreedotjs, "#ffffff"],
+  Formspree: [SiFormspree, "#e5122e"],
+  "React Three Fiber": [SiThreedotjs, "#61dafb"],
 };
 
 // Add things you're learning that aren't in a project yet
@@ -39,10 +44,37 @@ const learning: string[] = [];
 
 // Write what you understand. Names must match your concepts exactly.
 const notes: Record<string, string> = {
+  // Web basics
+  HTML5:
+    "I understand that HTML5 gives a page its structure, using meaningful tags such as header, nav, section and video.",
+  CSS3:
+    "CSS3 controls how a page looks, including colours, spacing, layout and animation.",
+  JavaScript:
+    "JavaScript makes a page interactive by responding to user actions and updating content.",
+  Flexbox:
+    "Flexbox arranges items in one direction, a row or a column, and makes alignment and spacing easier.",
+  "CSS Grid":
+    "CSS Grid arranges content in rows and columns together, which suits galleries and page layouts.",
+  Transitions:
+    "Transitions make a style change happen smoothly, such as a button changing colour on hover.",
+  Transforms:
+    "Transforms move, rotate, scale or skew an element without shifting the items around it.",
+  "DOM Manipulation":
+    "The DOM represents the page as objects, so JavaScript can add, remove or change elements.",
+  "Event handling":
+    "It means running code when something happens, such as a click, scroll or key press.",
+  "Responsive design":
+    "A responsive layout adapts to mobile, tablet and desktop screens using flexible sizes and breakpoints.",
+  "Parallax Scrolling":
+    "The background moves at a different speed from the content, which creates a sense of depth.",
+  Animations:
+    "Animations show movement or change over time. I use them to guide attention without distracting.",
+
+  // Backend and data
   "REST API development":
-    "I understand that a REST API lets the frontend and backend communicate using requests like GET, POST, PUT and DELETE.",
+    "A REST API lets the frontend and backend communicate using requests like GET, POST, PUT and DELETE.",
   "Database management":
-    "It means organising data in tables so it can be saved, searched, updated and deleted properly.",
+    "It means organising data so it can be saved, searched, updated and deleted properly.",
   "Password hashing (bcrypt)":
     "Passwords are turned into a one-way hash before saving, so the real password is never stored.",
   "JWT authentication":
@@ -55,8 +87,28 @@ const notes: Record<string, string> = {
     "These are groups of items that appear together at least a chosen number of times.",
   "Recommendation systems":
     "They suggest items a user may like, based on patterns in past data.",
-    "HTML5":
-    "this thst",
+
+  // React
+  "Component-based design":
+    "The interface is split into small independent parts, which makes it easier to build and maintain.",
+  "Component reuse":
+    "I write a component once and use it in many places, which avoids repeating code.",
+  Props:
+    "Props pass data from a parent component to a child, which the child reads but does not change.",
+  "State management (useState)":
+    "State holds data that can change. When it is updated with useState, React re-renders the component.",
+  "React Hooks":
+    "Hooks such as useState, useEffect and useRef let function components use React features.",
+  "Custom Hooks":
+    "A custom hook moves reusable logic into its own function, with a name starting with “use”.",
+  "React hooks and state management":
+    "I use hooks to store changing data and handle effects such as timers and scroll listeners.",
+  "Form handling":
+    "It means collecting what the user types, checking it, submitting it and showing the result.",
+  "CSS and scroll animations":
+    "Elements animate with CSS, and some are triggered when they scroll into view.",
+  "Canvas and 3D rendering":
+    "Canvas draws graphics with code, and Three.js uses it to show 3D objects with a camera and lights.",
 };
 
 const tech = [...new Set(projects.flatMap((p) => p.tech))];

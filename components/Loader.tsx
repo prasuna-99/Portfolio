@@ -23,7 +23,7 @@ export default function Loader() {
 
   useEffect(() => {
     if (!done) return;
-    const t = setTimeout(() => document.body.classList.add("loaded"), 500);
+    const t = setTimeout(() => document.body.classList.add("loaded"), 200);
     return () => clearTimeout(t);
   }, [done]);
 

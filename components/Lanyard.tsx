@@ -30,13 +30,10 @@ function background(g: CanvasRenderingContext2D) {
 
 async function drawFront(g: CanvasRenderingContext2D) {
   background(g);
-  const img = await load("/pp1.png").catch(() => load("/image/me.jpg"));
+  const img = await load("/profile.png").catch(() => load("/image/me.jpg"));
   const s = Math.max(W / img.width, 500 / img.height);
-  g.drawImage(img, (W - img.width * s) / 2, H - img.height * s, img.width * s, img.height * s);
-  g.globalCompositeOperation = "saturation"; // black and white
-  g.fillStyle = "#808080";
-  g.fillRect(0, 0, W, H);
-  g.globalCompositeOperation = "source-over";
+  g.drawImage(img, (W - img.width * s) / 2, H - img.height * s -90, img.width * s, img.height * s);
+ 
 
   const fade = g.createLinearGradient(0, 520, 0, H);
   fade.addColorStop(0, "transparent");
@@ -44,13 +41,11 @@ async function drawFront(g: CanvasRenderingContext2D) {
   g.fillStyle = fade;
   g.fillRect(0, 520, W, H - 520);
 
-  g.fillStyle = "#facc15";
   g.beginPath(); g.arc(70, 80, 16, 0, Math.PI * 2); g.fill();
   g.fillStyle = "#fff";
-  g.font = "bold 34px sans-serif";
-  g.fillText("PRASUNA • PORTFOLIO", 100, 92);
+  
 
-  g.font = '700 96px "Arial Narrow", Impact, sans-serif';
+  g.font = '700 60px "Arial Narrow", Impact, sans-serif';
   g.fillText("PRASUNA", 50, 690, 560);
   g.fillStyle = "#facc15";
   g.fillText("SHAHI DULAL", 50, 780, 560);
