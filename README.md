@@ -7,7 +7,7 @@ Designed with a minimal black-and-gold aesthetic, this portfolio combines modern
 ## 🚀 Live Preview
 
 <img width="941" height="498" alt="portfolio1" src="https://github.com/user-attachments/assets/2188e246-19b6-4d6e-ad6d-d57179c28f6d" />
-live demo: my-portfolio-rho-ruddy-13.vercel.app
+live demo: https://portfolio-beta-six-ds9an5zvnm.vercel.app/
 
 ## 📌 About the Project
 
