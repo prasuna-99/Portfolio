@@ -146,13 +146,7 @@ I'm passionate about building creative digital experiences, exploring modern web
 
 I enjoy learning by building projects, experimenting with new technologies, and turning ideas into functional applications.
 
-## 📬 Connect With Me
 
-
-- **LinkedIn:** [Connect with me]()
-- **Portfolio:** [Visit my website](YOUR_PORTFOLIO_URL)
-
----
 
 ⭐ If you find this project interesting, feel free to explore the repository!
 
